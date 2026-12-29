@@ -1,0 +1,1544 @@
+{
+ "stages": [
+  {
+   "title": "Foundations",
+   "about": "Python from nothing, and the habit of turning words into exact steps"
+  },
+  {
+   "title": "Cost and proof",
+   "about": "Predicting how code scales, and knowing why it is right"
+  },
+  {
+   "title": "Structures",
+   "about": "What each container really does in memory, and what it charges for"
+  },
+  {
+   "title": "Patterns",
+   "about": "The small set of ideas behind most interview problems"
+  },
+  {
+   "title": "Dynamic programming",
+   "about": "Deriving states instead of remembering tables"
+  },
+  {
+   "title": "Graphs",
+   "about": "Reachability, order, distance and flow"
+  },
+  {
+   "title": "Specialist",
+   "about": "Contest and advanced material, optional for interviews"
+  },
+  {
+   "title": "Interview",
+   "about": "Performing what you know, out loud, on a clock"
+  }
+ ],
+ "concepts": [
+  {
+   "id": "algorithms",
+   "title": "What an algorithm is",
+   "stage": 0,
+   "order": 0,
+   "needs": [],
+   "tier": "core"
+  },
+  {
+   "id": "values",
+   "title": "Values, names and types",
+   "stage": 0,
+   "order": 1,
+   "needs": [
+    "algorithms"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "conditions",
+   "title": "Making decisions",
+   "stage": 0,
+   "order": 2,
+   "needs": [
+    "values"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "loops",
+   "title": "Repeating work",
+   "stage": 0,
+   "order": 3,
+   "needs": [
+    "conditions"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "functions",
+   "title": "Functions",
+   "stage": 0,
+   "order": 4,
+   "needs": [
+    "loops"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "lists",
+   "title": "Lists and positions",
+   "stage": 0,
+   "order": 5,
+   "needs": [
+    "loops"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "strings",
+   "title": "Text as a sequence",
+   "stage": 0,
+   "order": 6,
+   "needs": [
+    "lists"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "grids",
+   "title": "Loops inside loops, and grids",
+   "stage": 0,
+   "order": 7,
+   "needs": [
+    "lists",
+    "functions"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "dicts-sets",
+   "title": "Dictionaries and sets",
+   "stage": 0,
+   "order": 8,
+   "needs": [
+    "lists",
+    "functions"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "pythonic",
+   "title": "Tuples, unpacking and comprehensions",
+   "stage": 0,
+   "order": 9,
+   "needs": [
+    "dicts-sets"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "sort-keys",
+   "title": "Sorting with keys",
+   "stage": 0,
+   "order": 10,
+   "needs": [
+    "pythonic"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "words-to-steps",
+   "title": "From words to steps",
+   "stage": 0,
+   "order": 11,
+   "needs": [
+    "dicts-sets",
+    "strings"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "debugging",
+   "title": "Reading errors, finding bugs",
+   "stage": 0,
+   "order": 12,
+   "needs": [
+    "words-to-steps"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "recursion",
+   "title": "Functions that call themselves",
+   "stage": 0,
+   "order": 13,
+   "needs": [
+    "functions",
+    "lists"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "iterators",
+   "title": "Iterators, generators and closures",
+   "stage": 0,
+   "order": 14,
+   "needs": [
+    "pythonic",
+    "functions"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "classes",
+   "title": "Classes and objects",
+   "stage": 0,
+   "order": 15,
+   "needs": [
+    "functions",
+    "dicts-sets"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "counting-steps",
+   "title": "Counting steps",
+   "stage": 1,
+   "order": 0,
+   "needs": [
+    "grids",
+    "functions"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "big-o",
+   "title": "Big O, Omega and Theta",
+   "stage": 1,
+   "order": 1,
+   "needs": [
+    "counting-steps"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "cases",
+   "title": "Best, worst and average",
+   "stage": 1,
+   "order": 2,
+   "needs": [
+    "big-o"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "space",
+   "title": "Memory is a cost too",
+   "stage": 1,
+   "order": 3,
+   "needs": [
+    "big-o",
+    "recursion"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "python-costs",
+   "title": "What Python operations really cost",
+   "stage": 1,
+   "order": 4,
+   "needs": [
+    "big-o",
+    "dicts-sets",
+    "sort-keys"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "logarithms",
+   "title": "Logarithms: how often can you halve?",
+   "stage": 1,
+   "order": 5,
+   "needs": [
+    "big-o"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "constraints",
+   "title": "Reading the constraints",
+   "stage": 1,
+   "order": 6,
+   "needs": [
+    "python-costs",
+    "logarithms"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "invariants",
+   "title": "Invariants: proving a loop right",
+   "stage": 1,
+   "order": 7,
+   "needs": [
+    "counting-steps",
+    "words-to-steps"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "amortized",
+   "title": "Amortized cost",
+   "stage": 1,
+   "order": 8,
+   "needs": [
+    "cases"
+   ],
+   "tier": "cs"
+  },
+  {
+   "id": "recurrences",
+   "title": "Recurrences and the master theorem",
+   "stage": 1,
+   "order": 9,
+   "needs": [
+    "recursion",
+    "logarithms"
+   ],
+   "tier": "cs"
+  },
+  {
+   "id": "combinatorics",
+   "title": "Counting without listing",
+   "stage": 1,
+   "order": 10,
+   "needs": [
+    "recursion"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "number-theory",
+   "title": "Divisors, primes and remainders",
+   "stage": 1,
+   "order": 11,
+   "needs": [
+    "loops",
+    "big-o"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "bits",
+   "title": "Bits and bitwise operations",
+   "stage": 1,
+   "order": 12,
+   "needs": [
+    "number-theory"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "arrays-memory",
+   "title": "Arrays in memory",
+   "stage": 2,
+   "order": 0,
+   "needs": [
+    "space",
+    "python-costs"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "dynamic-arrays",
+   "title": "How a list grows",
+   "stage": 2,
+   "order": 1,
+   "needs": [
+    "arrays-memory",
+    "amortized"
+   ],
+   "tier": "cs"
+  },
+  {
+   "id": "string-building",
+   "title": "Building strings without waste",
+   "stage": 2,
+   "order": 2,
+   "needs": [
+    "dynamic-arrays",
+    "strings"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "linked-lists",
+   "title": "Linked lists",
+   "stage": 2,
+   "order": 3,
+   "needs": [
+    "arrays-memory",
+    "classes"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "stacks",
+   "title": "Stacks",
+   "stage": 2,
+   "order": 4,
+   "needs": [
+    "dynamic-arrays"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "queues",
+   "title": "Queues and deques",
+   "stage": 2,
+   "order": 5,
+   "needs": [
+    "linked-lists",
+    "stacks"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "hash-tables",
+   "title": "Inside a hash table",
+   "stage": 2,
+   "order": 6,
+   "needs": [
+    "arrays-memory",
+    "dicts-sets"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "trees",
+   "title": "Trees and binary trees",
+   "stage": 2,
+   "order": 7,
+   "needs": [
+    "linked-lists",
+    "recursion"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "tree-traversals",
+   "title": "Walking a tree",
+   "stage": 2,
+   "order": 8,
+   "needs": [
+    "trees",
+    "stacks",
+    "queues"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "bst",
+   "title": "Binary search trees",
+   "stage": 2,
+   "order": 9,
+   "needs": [
+    "tree-traversals",
+    "logarithms"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "balanced-trees",
+   "title": "Keeping trees balanced",
+   "stage": 2,
+   "order": 10,
+   "needs": [
+    "bst"
+   ],
+   "tier": "cs"
+  },
+  {
+   "id": "heaps",
+   "title": "Heaps and priority queues",
+   "stage": 2,
+   "order": 11,
+   "needs": [
+    "trees",
+    "logarithms"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "tries",
+   "title": "Tries",
+   "stage": 2,
+   "order": 12,
+   "needs": [
+    "trees",
+    "dicts-sets"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "union-find",
+   "title": "Union find",
+   "stage": 2,
+   "order": 13,
+   "needs": [
+    "trees",
+    "amortized"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "fenwick",
+   "title": "Fenwick trees",
+   "stage": 2,
+   "order": 14,
+   "needs": [
+    "prefix-sums",
+    "bits"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "segment-trees",
+   "title": "Segment trees",
+   "stage": 2,
+   "order": 15,
+   "needs": [
+    "trees",
+    "prefix-sums",
+    "recurrences"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "sparse-tables",
+   "title": "Sparse tables",
+   "stage": 2,
+   "order": 16,
+   "needs": [
+    "logarithms",
+    "prefix-sums"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "method",
+   "title": "A method for unfamiliar problems",
+   "stage": 3,
+   "order": 0,
+   "needs": [
+    "constraints",
+    "invariants"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "frequency",
+   "title": "Counting and hashing",
+   "stage": 3,
+   "order": 1,
+   "needs": [
+    "hash-tables",
+    "method"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "two-pointers",
+   "title": "Two pointers",
+   "stage": 3,
+   "order": 2,
+   "needs": [
+    "method",
+    "sort-keys"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "fast-slow",
+   "title": "Fast and slow pointers",
+   "stage": 3,
+   "order": 3,
+   "needs": [
+    "linked-lists",
+    "two-pointers"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "sliding-window",
+   "title": "Sliding window",
+   "stage": 3,
+   "order": 4,
+   "needs": [
+    "two-pointers",
+    "frequency"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "prefix-sums",
+   "title": "Prefix sums",
+   "stage": 3,
+   "order": 5,
+   "needs": [
+    "frequency"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "difference-arrays",
+   "title": "Difference arrays",
+   "stage": 3,
+   "order": 6,
+   "needs": [
+    "prefix-sums"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "binary-search",
+   "title": "Binary search",
+   "stage": 3,
+   "order": 7,
+   "needs": [
+    "logarithms",
+    "invariants"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "search-answer",
+   "title": "Binary search on the answer",
+   "stage": 3,
+   "order": 8,
+   "needs": [
+    "binary-search"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "sorting",
+   "title": "How sorting works",
+   "stage": 3,
+   "order": 9,
+   "needs": [
+    "recurrences",
+    "invariants"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "sort-patterns",
+   "title": "Sort first, then think",
+   "stage": 3,
+   "order": 10,
+   "needs": [
+    "sorting",
+    "two-pointers"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "intervals",
+   "title": "Intervals",
+   "stage": 3,
+   "order": 11,
+   "needs": [
+    "sort-patterns"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "divide-conquer",
+   "title": "Divide and conquer",
+   "stage": 3,
+   "order": 12,
+   "needs": [
+    "sorting",
+    "recurrences"
+   ],
+   "tier": "cs"
+  },
+  {
+   "id": "monotonic-stack",
+   "title": "Monotonic stacks",
+   "stage": 3,
+   "order": 13,
+   "needs": [
+    "stacks",
+    "method"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "monotonic-queue",
+   "title": "Monotonic queues",
+   "stage": 3,
+   "order": 14,
+   "needs": [
+    "monotonic-stack",
+    "queues",
+    "sliding-window"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "heap-patterns",
+   "title": "Top k, merging and two heaps",
+   "stage": 3,
+   "order": 15,
+   "needs": [
+    "heaps",
+    "sort-patterns"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "greedy",
+   "title": "Greedy choices and why they are safe",
+   "stage": 3,
+   "order": 16,
+   "needs": [
+    "sort-patterns",
+    "invariants"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "backtracking",
+   "title": "Backtracking",
+   "stage": 3,
+   "order": 17,
+   "needs": [
+    "recursion",
+    "method"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "subsets-permutations",
+   "title": "Subsets, combinations, permutations",
+   "stage": 3,
+   "order": 18,
+   "needs": [
+    "backtracking",
+    "combinatorics"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "bitmasks",
+   "title": "Sets as numbers",
+   "stage": 3,
+   "order": 19,
+   "needs": [
+    "bits",
+    "subsets-permutations"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "memoization",
+   "title": "Memoization",
+   "stage": 3,
+   "order": 20,
+   "needs": [
+    "recursion",
+    "hash-tables",
+    "method"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "sweep-line",
+   "title": "Sweep line",
+   "stage": 3,
+   "order": 21,
+   "needs": [
+    "intervals",
+    "difference-arrays"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "compression",
+   "title": "Coordinate compression",
+   "stage": 3,
+   "order": 22,
+   "needs": [
+    "sorting",
+    "hash-tables",
+    "difference-arrays"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "connections",
+   "title": "How the patterns connect",
+   "stage": 3,
+   "order": 23,
+   "needs": [
+    "sliding-window",
+    "search-answer",
+    "monotonic-stack",
+    "greedy",
+    "memoization"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "dp-recognise",
+   "title": "Recognising dynamic programming",
+   "stage": 4,
+   "order": 0,
+   "needs": [
+    "memoization"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "dp-state",
+   "title": "Designing the state",
+   "stage": 4,
+   "order": 1,
+   "needs": [
+    "dp-recognise"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "dp-transitions",
+   "title": "Transitions and base cases",
+   "stage": 4,
+   "order": 2,
+   "needs": [
+    "dp-state"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "dp-tabulation",
+   "title": "From recursion to a table",
+   "stage": 4,
+   "order": 3,
+   "needs": [
+    "dp-transitions"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "dp-1d",
+   "title": "One dimension",
+   "stage": 4,
+   "order": 4,
+   "needs": [
+    "dp-tabulation"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "dp-grid",
+   "title": "Grids and paths",
+   "stage": 4,
+   "order": 5,
+   "needs": [
+    "dp-1d"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "dp-space",
+   "title": "Forgetting on purpose: less memory",
+   "stage": 4,
+   "order": 6,
+   "needs": [
+    "dp-grid"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "dp-reconstruct",
+   "title": "Recovering the choices",
+   "stage": 4,
+   "order": 7,
+   "needs": [
+    "dp-grid"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "dp-knapsack",
+   "title": "Knapsacks",
+   "stage": 4,
+   "order": 8,
+   "needs": [
+    "dp-space"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "dp-lis",
+   "title": "Longest increasing subsequence",
+   "stage": 4,
+   "order": 9,
+   "needs": [
+    "dp-1d",
+    "binary-search"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "dp-subsequence",
+   "title": "Two sequences",
+   "stage": 4,
+   "order": 10,
+   "needs": [
+    "dp-grid"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "dp-strings",
+   "title": "Edit distance and palindromes",
+   "stage": 4,
+   "order": 11,
+   "needs": [
+    "dp-subsequence"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "dp-interval",
+   "title": "Interval DP",
+   "stage": 4,
+   "order": 12,
+   "needs": [
+    "dp-strings"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "dp-partition",
+   "title": "Partition DP",
+   "stage": 4,
+   "order": 13,
+   "needs": [
+    "dp-1d",
+    "prefix-sums"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "dp-tree",
+   "title": "DP on trees",
+   "stage": 4,
+   "order": 14,
+   "needs": [
+    "dp-transitions",
+    "tree-traversals"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "dp-bitmask",
+   "title": "DP over subsets",
+   "stage": 4,
+   "order": 15,
+   "needs": [
+    "dp-tabulation",
+    "bitmasks"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "dp-digit",
+   "title": "Digit DP",
+   "stage": 4,
+   "order": 16,
+   "needs": [
+    "dp-transitions",
+    "number-theory"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "dp-optimisation",
+   "title": "Speeding up transitions",
+   "stage": 4,
+   "order": 17,
+   "needs": [
+    "dp-partition",
+    "monotonic-queue",
+    "divide-conquer"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "graph-basics",
+   "title": "Graphs and how to store them",
+   "stage": 5,
+   "order": 0,
+   "needs": [
+    "hash-tables",
+    "trees"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "bfs",
+   "title": "Breadth-first search",
+   "stage": 5,
+   "order": 1,
+   "needs": [
+    "graph-basics",
+    "queues"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "dfs",
+   "title": "Depth-first search",
+   "stage": 5,
+   "order": 2,
+   "needs": [
+    "graph-basics",
+    "stacks",
+    "recursion"
+   ],
+   "tier": "core"
+  },
+  {
+   "id": "components",
+   "title": "Connected components",
+   "stage": 5,
+   "order": 3,
+   "needs": [
+    "dfs",
+    "bfs",
+    "union-find"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "graph-modelling",
+   "title": "Finding the hidden graph",
+   "stage": 5,
+   "order": 4,
+   "needs": [
+    "bfs",
+    "method"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "cycles",
+   "title": "Finding cycles",
+   "stage": 5,
+   "order": 5,
+   "needs": [
+    "dfs"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "bipartite",
+   "title": "Two colours",
+   "stage": 5,
+   "order": 6,
+   "needs": [
+    "bfs",
+    "cycles"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "topological",
+   "title": "Topological order",
+   "stage": 5,
+   "order": 7,
+   "needs": [
+    "cycles"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "dag-paths",
+   "title": "Shortest and longest paths in a DAG",
+   "stage": 5,
+   "order": 8,
+   "needs": [
+    "topological",
+    "dp-recognise"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "dijkstra",
+   "title": "Dijkstra",
+   "stage": 5,
+   "order": 9,
+   "needs": [
+    "bfs",
+    "heaps",
+    "greedy"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "bellman-ford",
+   "title": "Bellman-Ford and negative edges",
+   "stage": 5,
+   "order": 10,
+   "needs": [
+    "dijkstra"
+   ],
+   "tier": "cs"
+  },
+  {
+   "id": "floyd-warshall",
+   "title": "All pairs: Floyd-Warshall",
+   "stage": 5,
+   "order": 11,
+   "needs": [
+    "dijkstra",
+    "dp-transitions"
+   ],
+   "tier": "cs"
+  },
+  {
+   "id": "mst",
+   "title": "Minimum spanning trees",
+   "stage": 5,
+   "order": 12,
+   "needs": [
+    "union-find",
+    "greedy",
+    "dijkstra"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "scc",
+   "title": "Strongly connected components",
+   "stage": 5,
+   "order": 13,
+   "needs": [
+    "topological"
+   ],
+   "tier": "cs"
+  },
+  {
+   "id": "bridges",
+   "title": "Bridges and articulation points",
+   "stage": 5,
+   "order": 14,
+   "needs": [
+    "dfs"
+   ],
+   "tier": "cs"
+  },
+  {
+   "id": "euler-paths",
+   "title": "Euler paths",
+   "stage": 5,
+   "order": 15,
+   "needs": [
+    "dfs",
+    "components"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "max-flow",
+   "title": "Maximum flow",
+   "stage": 5,
+   "order": 16,
+   "needs": [
+    "bfs",
+    "graph-modelling"
+   ],
+   "tier": "cs"
+  },
+  {
+   "id": "matching",
+   "title": "Bipartite matching",
+   "stage": 5,
+   "order": 17,
+   "needs": [
+    "bipartite",
+    "max-flow"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "modular",
+   "title": "Modular arithmetic",
+   "stage": 6,
+   "order": 0,
+   "needs": [
+    "number-theory"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "sieve",
+   "title": "Sieves",
+   "stage": 6,
+   "order": 1,
+   "needs": [
+    "number-theory",
+    "big-o"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "kmp",
+   "title": "KMP: never re-read a character",
+   "stage": 6,
+   "order": 2,
+   "needs": [
+    "strings",
+    "invariants"
+   ],
+   "tier": "cs"
+  },
+  {
+   "id": "z-function",
+   "title": "The Z function",
+   "stage": 6,
+   "order": 3,
+   "needs": [
+    "kmp"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "rolling-hash",
+   "title": "Rolling hashes",
+   "stage": 6,
+   "order": 4,
+   "needs": [
+    "modular",
+    "sliding-window"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "aho-corasick",
+   "title": "Aho-Corasick",
+   "stage": 6,
+   "order": 5,
+   "needs": [
+    "tries",
+    "kmp",
+    "bfs"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "manacher",
+   "title": "Manacher's palindromes",
+   "stage": 6,
+   "order": 6,
+   "needs": [
+    "dp-strings"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "advanced-search",
+   "title": "Ternary and parallel search",
+   "stage": 6,
+   "order": 7,
+   "needs": [
+    "search-answer"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "matrix-power",
+   "title": "Matrix exponentiation",
+   "stage": 6,
+   "order": 8,
+   "needs": [
+    "modular",
+    "dp-tabulation"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "euler-tour",
+   "title": "Flattening a tree",
+   "stage": 6,
+   "order": 9,
+   "needs": [
+    "tree-traversals",
+    "segment-trees"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "lca",
+   "title": "Lowest common ancestor",
+   "stage": 6,
+   "order": 10,
+   "needs": [
+    "euler-tour",
+    "sparse-tables"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "heavy-light",
+   "title": "Heavy-light decomposition",
+   "stage": 6,
+   "order": 11,
+   "needs": [
+    "lca"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "centroid",
+   "title": "Centroid decomposition",
+   "stage": 6,
+   "order": 12,
+   "needs": [
+    "lca",
+    "divide-conquer"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "lazy-segment",
+   "title": "Lazy propagation",
+   "stage": 6,
+   "order": 13,
+   "needs": [
+    "segment-trees"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "persistent",
+   "title": "Persistent structures",
+   "stage": 6,
+   "order": 14,
+   "needs": [
+    "segment-trees"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "treaps",
+   "title": "Treaps",
+   "stage": 6,
+   "order": 15,
+   "needs": [
+    "balanced-trees"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "sqrt-decomposition",
+   "title": "Square root decomposition",
+   "stage": 6,
+   "order": 16,
+   "needs": [
+    "prefix-sums",
+    "big-o"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "mo",
+   "title": "Mo's algorithm",
+   "stage": 6,
+   "order": 17,
+   "needs": [
+    "sqrt-decomposition",
+    "two-pointers"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "advanced-number-theory",
+   "title": "Extended Euclid, CRT and primality",
+   "stage": 6,
+   "order": 18,
+   "needs": [
+    "modular",
+    "sieve"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "fft",
+   "title": "FFT and NTT",
+   "stage": 6,
+   "order": 19,
+   "needs": [
+    "modular",
+    "divide-conquer"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "game-theory",
+   "title": "Games and Grundy numbers",
+   "stage": 6,
+   "order": 20,
+   "needs": [
+    "memoization",
+    "bits"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "geometry",
+   "title": "Computational geometry",
+   "stage": 6,
+   "order": 21,
+   "needs": [
+    "sort-patterns"
+   ],
+   "tier": "contest"
+  },
+  {
+   "id": "iv-shape",
+   "title": "What an interview measures",
+   "stage": 7,
+   "order": 0,
+   "needs": [
+    "method"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "iv-clarify",
+   "title": "Clarifying an ambiguous problem",
+   "stage": 7,
+   "order": 1,
+   "needs": [
+    "iv-shape"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "iv-aloud",
+   "title": "Thinking out loud",
+   "stage": 7,
+   "order": 2,
+   "needs": [
+    "iv-shape"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "iv-brute",
+   "title": "Say the brute force first",
+   "stage": 7,
+   "order": 3,
+   "needs": [
+    "iv-aloud",
+    "constraints"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "iv-tradeoffs",
+   "title": "Trade-offs and justifying complexity",
+   "stage": 7,
+   "order": 4,
+   "needs": [
+    "iv-brute"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "iv-stuck",
+   "title": "What to do when you are stuck",
+   "stage": 7,
+   "order": 5,
+   "needs": [
+    "iv-brute"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "iv-hints",
+   "title": "Using an interviewer's hints",
+   "stage": 7,
+   "order": 6,
+   "needs": [
+    "iv-stuck"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "iv-time",
+   "title": "Spending 45 minutes",
+   "stage": 7,
+   "order": 7,
+   "needs": [
+    "iv-shape"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "iv-testing",
+   "title": "Testing without a computer",
+   "stage": 7,
+   "order": 8,
+   "needs": [
+    "iv-aloud",
+    "debugging"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "iv-followups",
+   "title": "Follow-up questions",
+   "stage": 7,
+   "order": 9,
+   "needs": [
+    "iv-tradeoffs"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "iv-python",
+   "title": "Python under pressure",
+   "stage": 7,
+   "order": 10,
+   "needs": [
+    "python-costs",
+    "iv-shape"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "iv-traps",
+   "title": "Traps that catch prepared people",
+   "stage": 7,
+   "order": 11,
+   "needs": [
+    "iv-testing"
+   ],
+   "tier": "interview"
+  },
+  {
+   "id": "iv-tracks",
+   "title": "Preparing for different interview styles",
+   "stage": 7,
+   "order": 12,
+   "needs": [
+    "iv-time"
+   ],
+   "tier": "interview"
+  }
+ ]
+}

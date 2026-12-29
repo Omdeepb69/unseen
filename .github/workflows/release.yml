@@ -1,0 +1,89 @@
+name: Release
+
+# Push a tag such as v1.2.0, or start it by hand from the Actions tab with a version number.
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, for example 1.2.0
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Build, sign and publish
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Read the version
+        env:
+          REQUESTED: ${{ inputs.version || github.ref_name }}
+        run: |
+          version="${REQUESTED#v}"
+          if ! [[ "$version" =~ ^[0-9]{1,2}\.[0-9]{1,2}\.[0-9]{1,2}$ ]]; then
+            echo "::error::Use a version such as 1.2.0, got '$REQUESTED'"; exit 1
+          fi
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "::error::v$version is already released"; exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-disabled: true
+
+      - name: Build the signed APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.UNSEEN_KEYSTORE_BASE64 }}
+          UNSEEN_KEYSTORE_PASSWORD: ${{ secrets.UNSEEN_KEYSTORE_PASSWORD }}
+          UNSEEN_KEYSTORE: ${{ runner.temp }}/release.jks
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$UNSEEN_KEYSTORE_PASSWORD" ]; then
+            echo "::error::Signing secrets are missing, see Releasing in README.md"; exit 1
+          fi
+          trap 'rm -f "$UNSEEN_KEYSTORE"' EXIT
+          base64 -d <<< "$KEYSTORE_BASE64" > "$UNSEEN_KEYSTORE"
+          ./gradlew :app:assembleRelease "-PappVersion=$VERSION" --no-configuration-cache
+
+      - name: Check the APK
+        run: |
+          tools="$(ls -d "$ANDROID_HOME"/build-tools/3* | sort -V | tail -1)"
+          mkdir out
+          cp app/build/outputs/apk/release/app-release.apk "out/unseen-$VERSION.apk"
+          "$tools/aapt2" dump badging "out/unseen-$VERSION.apk" | tee badging.txt | head -1
+          grep -q "versionName='$VERSION'" badging.txt
+          "$tools/apksigner" verify --print-certs "out/unseen-$VERSION.apk" | tee certs.txt
+          if grep -q "CN=Android Debug" certs.txt; then echo "::error::Signed with a debug key"; exit 1; fi
+          "$tools/zipalign" -c -P 16 4 "out/unseen-$VERSION.apk"
+          cd out && sha256sum "unseen-$VERSION.apk" > "unseen-$VERSION.apk.sha256"
+
+      - name: Publish the release
+        run: |
+          {
+            echo "Android 8 or later, 64-bit. Download \`unseen-$VERSION.apk\` on the phone and open it."
+            echo
+            echo "SHA-256: \`$(cut -d' ' -f1 "out/unseen-$VERSION.apk.sha256")\`"
+          } > notes.md
+          gh release create "v$VERSION" out/* --target "$GITHUB_SHA" --title "Unseen $VERSION" --notes-file notes.md --generate-notes

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No permissions at all. Without INTERNET, neither the app nor learner code can open a socket. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:name=".UnseenApp"
+        android:label="Unseen"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/Theme.Unseen"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction"
+        android:fullBackupContent="@xml/full_backup"
+        android:enableOnBackInvokedCallback="true"
+        android:supportsRtl="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Learner code runs here: a separate process with its own throwaway user id, no permissions
+             and no access to this app's files. -->
+        <service
+            android:name=".runtime.RunnerService"
+            android:process=":python"
+            android:isolatedProcess="true"
+            android:exported="false" />
+    </application>
+</manifest>

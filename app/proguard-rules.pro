@@ -1,0 +1,2 @@
+-keepclasseswithmembernames class * { native <methods>; }
+-dontwarn org.json.**
