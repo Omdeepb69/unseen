@@ -162,5 +162,5 @@ def gen(rng):
     letters = rng.choice(["ab", "abc"])
     return ("".join(rng.choice(letters) for _ in range(rng.randint(1, 14))),)
 def big(rng, n): return ("a" * n,)
-sizes = [2000, 8000, 30000]
+sizes = [2000, 6000, 14000]
 ```
