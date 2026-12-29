@@ -12,7 +12,7 @@
 | Every screen: all lessons, problems, concepts, patterns, labs, rounds | Android 14 and Android 9 | 6 of 6 on both |
 | All reference solutions (3,628 cases) and 294 lesson exercises, judged by the app's own Python | Android 9; the earlier set of 178 problems also on Android 14 | all accepted |
 | Every brute force is judged slow, every planted bug fails | Android 9 and Android 14 | all as intended |
-| Learner journeys: first launch, placement both ways, lesson to memory, hints, wrong then slow then solved, debugger, review, stop | Android 9 | 11 of 11 |
+| Learner journeys: first launch, placement both ways, lesson to memory, hints, wrong then slow then solved, debugger, review, stop | Android 14 and Android 9 | 11 of 11 on both |
 | Backup round trip, database upgrade, recovery after the system kills the app | Android 9 | pass |
 | Release APK: install, start, run Python, submit | Android 14 (previous build) and Android 9 | pass |
 
