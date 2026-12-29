@@ -34,4 +34,4 @@ Looked at by eye: onboarding, home, map, concept, lesson blocks, key pages, all 
 - Speed verdicts compare with a reference on the same phone. Heat or battery saving can blur close calls.
 - Ten concepts have no problem that fits directly after their lesson (`tools/practice_gaps.py`). Their first problem comes with one of the next lessons.
 - Memory scheduling uses population defaults, not settings fitted to one learner.
-- The release APK is signed with the debug key: fine for installing it yourself, not for a store.
+- Releases on GitHub are signed with the project's own key. The first private build was signed with a debug key, so it must be uninstalled before a release can be installed. Save a backup first.
