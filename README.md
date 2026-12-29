@@ -118,6 +118,8 @@ It needs two repository secrets: `UNSEEN_KEYSTORE_BASE64`, a PKCS12 keystore wit
 
 [docs/STATUS.md](docs/STATUS.md) has the full list.
 
-## Third-party parts
+## Licence
 
-CPython ([PSF licence](docs/PYTHON-LICENSE.txt)), Atkinson Hyperlegible Next and Mono by the Braille Institute ([SIL Open Font License](docs/FONT-LICENSE-OFL.txt)), and Jetpack Compose (Apache 2.0).
+The code, lessons and problems are under the [MIT licence](LICENSE).
+
+The bundled third-party parts keep their own licences: CPython ([PSF licence](docs/PYTHON-LICENSE.txt)), Atkinson Hyperlegible Next and Mono by the Braille Institute ([SIL Open Font License](docs/FONT-LICENSE-OFL.txt)), and Jetpack Compose (Apache 2.0).
