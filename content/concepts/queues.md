@@ -27,7 +27,7 @@ def with_deque(n):
     while jobs:
         jobs.popleft()
 
-for n in [10_000, 20_000, 40_000, 80_000]:
+for n in [5_000, 10_000, 20_000, 40_000]:
     row = [n]
     for job in (with_list, with_deque):
         start = time.perf_counter()

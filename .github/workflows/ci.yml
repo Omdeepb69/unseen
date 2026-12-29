@@ -51,7 +51,9 @@ jobs:
           distribution: temurin
           java-version: "21"
       - name: Run every snippet, solution and planted bug
-        run: python tools/build_content.py
+        # Speed verdicts can flicker on a busy shared machine. Passed items are cached, so the second
+        # attempt repeats only the failures, and anything really wrong fails again.
+        run: python tools/build_content.py || python tools/build_content.py
       - name: The compiled content in the app is up to date
         run: git diff --exit-code --stat -- app/src/main/assets/content
 

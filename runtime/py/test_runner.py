@@ -48,7 +48,9 @@ class T(unittest.TestCase):
         self.assertEqual((v["v"], v["tag"]), ("wrong", "empty"))
         self.assertTrue(any(e["t"] == "case" and not e["ok"] and e["call"] == "([],)" for e in ev))
     def test_slow_is_not_wrong(self):
-        v, _ = judge("def total(a):\n    s=0\n    for i in range(len(a)):\n        s = sum(a[:i+1])\n    return s", SUM, reference=REF)
+        # Large enough that the fastest machine cannot finish a quadratic scan under the judge's noise floor.
+        big = SUM.replace("[2000,4000,8000]", "[5000,10000,20000]")
+        v, _ = judge("def total(a):\n    s=0\n    for i in range(len(a)):\n        s = sum(a[:i+1])\n    return s", big, reference=REF)
         self.assertEqual(v["v"], "slow"); self.assertGreater(v["slope"], 1.5)
     def test_plain_loop_is_not_called_slow(self):
         big = SUM.replace("[2000,4000,8000]", "[20000,80000,240000]")
